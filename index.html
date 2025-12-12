@@ -1,0 +1,87 @@
+<html>
+<head>
+	<title>Fav Food App</title>
+	<style>
+		*{font-size:40px;	text-align:center;	margin:auto;	font:family:Calibri}
+		body{background-color:ghostwhite;}
+		.lc{border:groove; border-radius: 30px;	padding:5%; width:60%;}
+		input[type=radio]{margin-left:15px; height:0.5em; width:2%; cursor:pointer;}
+	</style>
+
+</head>
+<body>
+<br/>
+	<h1> Your Fav Food </h1>
+<br/>
+
+	<div class="lc">
+	<form onsubmit="show()">
+		<label> Name : 
+			<input type="text" id="name" placeholder="Enter your name" style="border-radius:10px"/>
+		</label>		
+<br/><br/>
+		<input type="radio" name="food" id="ni"> North Indian </input>
+		<input type="radio" name="food" id="si"> South Indian </input>
+		<input type="radio" name="food" id="ff" checked=true> Fast Food </input>
+<br/><br/>
+		<input type="submit" style="border-radius:10px; padding: 5px 10px; cursor:pointer;"/>
+	</form> 
+	</div><br/>
+
+	<h2 id="msg"></h2>
+
+	<script>
+		function show()
+		{
+			event.preventDefault();
+
+			let name = document.getElementById("name")
+			let ni = document.getElementById("ni")
+			let si = document.getElementById("si")
+			let ff = document.getElementById("ff")
+			let msg = document.getElementById("msg")
+
+		if (name.value === "")
+		{
+			alert("Name should not be empty");
+			msg.innerHTML="";
+			name.focus();
+			return;
+		}
+
+		if (name.value.trim() === "")
+		{
+			alert("Name cannot be a blank spaces");
+			msg.innerHTML="";
+			name.value="";
+			name.focus();
+			return;
+		}
+
+		if (! name.value.match(/^[A-Za-z ]+$/))
+		{
+			alert("Name should contain only alphabets");
+			msg.innerHTML="";
+			name.value="";
+			name.focus();
+			return;
+		}
+
+		let food = "";
+		
+		if (ni.checked)		food = "North Indian";
+		else if (si.checked)	food = "South Indian";
+		else if (ff.checked)	food = "Fast Food";
+
+		let ans = "Name: " + name.value + " , Food: " + food;
+
+		msg.innerHTML = ans;
+
+		}
+
+	</script>	
+
+
+</body>
+
+</html>
